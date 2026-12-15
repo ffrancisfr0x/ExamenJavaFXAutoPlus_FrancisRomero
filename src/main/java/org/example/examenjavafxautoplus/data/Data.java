@@ -55,6 +55,7 @@ public final class Data {
     /** Crea los datos iniciales que sustituyen a una base de datos en este ejercicio. */
     private static ObservableList<Vehiculo> crearVehiculos() {
         ObservableList<Vehiculo> lista = FXCollections.observableArrayList();
+        // Estos ejemplos permiten probar desde el inicio filtros, fichas y totales.
         lista.add(new Vehiculo(
                 "1234ABC",
                 "Turismo",
