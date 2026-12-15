@@ -9,12 +9,14 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.Locale;
 import java.util.function.Predicate;
 
@@ -37,11 +39,22 @@ public class MainController {
     private Button btnFicha;
     @FXML
     private Button btnAnadir;
+    @FXML
+    private Label lblCantidadVehiculos;
+    @FXML
+    private Label lblCantidadTurismos;
+    @FXML
+    private Label lblCantidadFurgonetas;
+    @FXML
+    private Label lblCantidadMotos;
+    @FXML
+    private Label lblTotalFacturado;
 
     @FXML
     private void initialize() {
         configurarColumnas();
         configurarFiltros();
+        configurarResumen();
         btnBorrar.disableProperty().bind(
                 tablaVehiculos.getSelectionModel().selectedItemProperty().isNull());
         btnFicha.disableProperty().bind(
@@ -71,6 +84,40 @@ public class MainController {
         SortedList<Vehiculo> vehiculosOrdenados = new SortedList<>(vehiculosFiltrados);
         vehiculosOrdenados.comparatorProperty().bind(tablaVehiculos.comparatorProperty());
         tablaVehiculos.setItems(vehiculosOrdenados);
+    }
+
+    private void configurarResumen() {
+        lblCantidadVehiculos.textProperty().bind(Bindings.createStringBinding(
+                () -> "Vehículos: " + Data.getVehiculos().size(), Data.getVehiculos()));
+        lblCantidadTurismos.textProperty().bind(Bindings.createStringBinding(
+                () -> "Turismos: " + contarTipo("Turismo"), Data.getVehiculos()));
+        lblCantidadFurgonetas.textProperty().bind(Bindings.createStringBinding(
+                () -> "Furgonetas: " + contarTipo("Furgoneta"), Data.getVehiculos()));
+        lblCantidadMotos.textProperty().bind(Bindings.createStringBinding(
+                () -> "Motos: " + contarTipo("Moto"), Data.getVehiculos()));
+        lblTotalFacturado.textProperty().bind(Bindings.createStringBinding(
+                () -> "Facturado: " + calcularTotalFacturado().toPlainString().replace(".", ",") + " €",
+                Data.getVehiculos()));
+    }
+
+    private long contarTipo(String tipo) {
+        long cantidad = 0;
+        for (Vehiculo vehiculo : Data.getVehiculos()) {
+            if (vehiculo.getTipo().equals(tipo)) {
+                cantidad++;
+            }
+        }
+        return cantidad;
+    }
+
+    private BigDecimal calcularTotalFacturado() {
+        BigDecimal total = BigDecimal.ZERO;
+        for (Vehiculo vehiculo : Data.getVehiculos()) {
+            for (Reparacion reparacion : vehiculo.getReparaciones()) {
+                total = total.add(reparacion.getImporte());
+            }
+        }
+        return total;
     }
 
     /** Abre la pantalla para dar de alta un vehículo. */

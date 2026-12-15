@@ -33,16 +33,32 @@
         </HBox>
         <TableView fx:id="tablaVehiculos" VBox.vgrow="ALWAYS">
             <columns>
-                <TableColumn fx:id="colMatricula" text="Matrícula" prefWidth="110.0"/>
-                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100.0"/>
-                <TableColumn fx:id="colPropietario" text="Propietario" prefWidth="160.0"/>
+                <TableColumn fx:id="colMatricula" text="Matrícula" prefWidth="260.0"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="260.0"/>
+                <TableColumn fx:id="colPropietario" text="Propietario" prefWidth="340.0"/>
             </columns>
             <placeholder>
                 <Label text="No hay vehículos para mostrar" styleClass="texto"/>
             </placeholder>
         </TableView>
+        <VBox spacing="8.0">
+            <Label text="Resumen del taller" styleClass="subtitulo"/>
+            <HBox spacing="12.0">
+                <Label fx:id="lblCantidadVehiculos" styleClass="texto tarjeta-resumen"
+                       maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblCantidadTurismos" styleClass="texto tarjeta-resumen"
+                       maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblCantidadFurgonetas" styleClass="texto tarjeta-resumen"
+                       maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblCantidadMotos" styleClass="texto tarjeta-resumen"
+                       maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblTotalFacturado" styleClass="texto tarjeta-resumen"
+                       maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            </HBox>
+        </VBox>
         <HBox alignment="CENTER_LEFT" spacing="16.0">
-            <Button fx:id="btnBorrar" text="Borrar" styleClass="boton-principal" onAction="#onBorrarClick"/>
+            <Button fx:id="btnBorrar" text="Borrar" styleClass="boton-principal"
+                    onAction="#onBorrarClick"/>
             <Region HBox.hgrow="ALWAYS"/>
             <HBox spacing="16.0">
                 <Button fx:id="btnFicha" text="Ficha" onAction="#onFichaClick"

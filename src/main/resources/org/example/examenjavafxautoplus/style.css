@@ -25,11 +25,20 @@
 
 .contenido-principal {
     -fx-alignment: top-left;
-    -fx-spacing: 16;
+    -fx-spacing: 20;
+    -fx-padding: 24 32 32 32;
 }
 
 .contenido-principal > .table-view {
     -fx-min-height: 180;
+}
+
+.tarjeta-resumen {
+    -fx-background-color: white;
+    -fx-background-radius: 4;
+    -fx-border-color: #D1D5DB;
+    -fx-border-radius: 4;
+    -fx-padding: 12;
 }
 
 .titulo {
