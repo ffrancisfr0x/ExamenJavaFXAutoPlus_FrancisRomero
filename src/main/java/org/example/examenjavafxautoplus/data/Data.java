@@ -7,7 +7,6 @@ import org.example.examenjavafxautoplus.model.Vehiculo;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 
 public final class Data {
@@ -73,16 +72,52 @@ public final class Data {
                 "611222333",
                 List.of()));
 
-        List<Reparacion> reparacionesMoto = new ArrayList<>();
-        reparacionesMoto.add(new Reparacion(LocalDate.of(2025, 1, 18), "Cambio de aceite",
-                new BigDecimal("45.00")));
         lista.add(new Vehiculo(
                 "2468GHI",
                 "Moto",
                 null,
                 "Carlos Ruiz",
                 "622333444",
-                reparacionesMoto));
+                List.of(new Reparacion(LocalDate.of(2025, 1, 18), "Cambio de aceite",
+                        new BigDecimal("45.00")))));
+        lista.add(new Vehiculo(
+                "4321JKL",
+                "Turismo",
+                LocalDate.of(2016, 4, 8),
+                "Marta Sánchez",
+                "633444555",
+                List.of(new Reparacion(LocalDate.of(2024, 11, 6), "Cambio de batería",
+                        new BigDecimal("92.75")))));
+        lista.add(new Vehiculo(
+                "7890MNP",
+                "Furgoneta",
+                LocalDate.of(2020, 2, 17),
+                "Diego Navarro",
+                "644555666",
+                List.of()));
+        lista.add(new Vehiculo(
+                "1357RST",
+                "Moto",
+                LocalDate.of(2022, 7, 3),
+                "Elena García",
+                "655666777",
+                List.of(new Reparacion(LocalDate.of(2025, 6, 21), "Sustitución de neumático",
+                        new BigDecimal("118.00")))));
+        lista.add(new Vehiculo(
+                "8642VWX",
+                "Turismo",
+                LocalDate.of(2019, 10, 25),
+                "Pablo Fernández",
+                "666777888",
+                List.of()));
+        lista.add(new Vehiculo(
+                "9753YZA",
+                "Furgoneta",
+                null,
+                "Nuria López",
+                "",
+                List.of(new Reparacion(LocalDate.of(2026, 2, 12), "Revisión general",
+                        new BigDecimal("145.00")))));
         return lista;
     }
 }
