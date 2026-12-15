@@ -26,6 +26,7 @@
         <Label text="Alta de vehículo" styleClass="titulo"/>
         <VBox prefWidth="560.0" maxWidth="560.0" spacing="18.0"
               styleClass="tarjeta-formulario">
+            <!-- Los campos obligatorios se indican con asterisco; fecha y teléfono son opcionales. -->
             <GridPane hgap="20.0" vgap="16.0">
                 <VBox spacing="6.0" GridPane.rowIndex="0" GridPane.columnIndex="0"
                       GridPane.columnSpan="2">
@@ -56,8 +57,10 @@
                                styleClass="texto"/>
                 </VBox>
             </GridPane>
+            <!-- El controlador reúne aquí los errores de validación del formulario. -->
             <Label fx:id="lblError" prefWidth="512.0" wrapText="true" maxWidth="Infinity"
                    styleClass="mensaje-error"/>
+            <!-- Guardar es la acción predeterminada y Cancelar permite volver al listado. -->
             <HBox alignment="CENTER" spacing="24.0">
                 <Button text="Cancelar" onAction="#onCancelarClick"
                         cancelButton="true" styleClass="boton-principal"/>
