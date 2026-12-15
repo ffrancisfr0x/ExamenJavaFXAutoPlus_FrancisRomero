@@ -21,8 +21,8 @@ public class Vehiculo {
     /** Crea un vehículo con sus datos y reparaciones. */
     public Vehiculo(String matricula, String tipo, LocalDate fechaMatriculacion,
                     String propietario, String telefono, List<Reparacion> reparaciones) {
-        if (matricula == null || !matricula.trim().matches("(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d-]{1,10}")) {
-            throw new IllegalArgumentException("La matrícula debe tener letras y números y un máximo de 10 caracteres.");
+        if (matricula == null || !matricula.trim().toUpperCase(Locale.ROOT).matches("\\d{4}[A-Z]{3}")) {
+            throw new IllegalArgumentException("La matrícula debe tener 4 números seguidos de 3 letras (ejemplo: 2468GHI).");
         }
         if (tipo == null || !TIPOS.contains(tipo.trim())) {
             throw new IllegalArgumentException("El tipo de vehículo no es válido.");
@@ -35,9 +35,9 @@ public class Vehiculo {
                 || !propietario.matches(".*[\\p{L}].*")) {
             throw new IllegalArgumentException("El propietario debe tener un nombre válido de hasta 100 caracteres.");
         }
-        if (telefono != null && (!telefono.isBlank()
-                && (!telefono.trim().matches("\\d+") || telefono.trim().length() > 15))) {
-            throw new IllegalArgumentException("El teléfono solo admite hasta 15 números.");
+        if (telefono != null && !telefono.isBlank()
+                && !telefono.trim().matches("[0-9]{9}")) {
+            throw new IllegalArgumentException("El teléfono debe tener exactamente 9 dígitos.");
         }
         if (reparaciones == null) {
             throw new IllegalArgumentException("La lista de reparaciones no puede ser nula.");
