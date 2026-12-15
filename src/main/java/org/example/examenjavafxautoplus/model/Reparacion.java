@@ -11,12 +11,14 @@ public class Reparacion {
     /** Crea una reparación con fecha, motivo e importe. */
     public Reparacion(LocalDate fecha, String motivo, Double importe) {
         // Se impiden datos imposibles para mantener válido el historial en memoria.
+        // La fecha debe existir y no puede ser posterior al día actual.
         if (fecha == null || fecha.isAfter(LocalDate.now())) {
             throw new IllegalArgumentException("La fecha de reparación debe ser válida y no futura.");
         }
         if (motivo == null || motivo.isBlank() || motivo.trim().length() > 100) {
             throw new IllegalArgumentException("El motivo es obligatorio y no puede superar 100 caracteres.");
         }
+        // Se rechazan NaN e infinito porque no son importes monetarios válidos.
         if (importe == null || !Double.isFinite(importe) || importe <= 0) {
             throw new IllegalArgumentException("El importe debe ser mayor que cero.");
         }
