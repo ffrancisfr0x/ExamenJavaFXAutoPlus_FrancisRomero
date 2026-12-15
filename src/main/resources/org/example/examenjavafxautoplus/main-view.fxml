@@ -1,13 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefWidth="720.0" prefHeight="480.0" styleClass="ventana" stylesheets="@style.css"
+<VBox prefWidth="1024.0" prefHeight="640.0" styleClass="ventana" stylesheets="@style.css"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="org.example.examenjavafxautoplus.MainController">
     <HBox styleClass="cabecera">
@@ -18,9 +22,28 @@
         </ImageView>
         <Label text="Francis Romero Flores" styleClass="nombre-alumno"/>
     </HBox>
-    <VBox styleClass="contenido" VBox.vgrow="ALWAYS">
+    <VBox styleClass="contenido contenido-principal" VBox.vgrow="ALWAYS">
         <Label text="Gestión de vehículos" styleClass="titulo"/>
-        <Button text="Alta de vehículo" onAction="#onAltaClick" styleClass="boton-destacado"/>
-        <Button text="Consultar ficha" onAction="#onFichaClick" styleClass="boton-principal"/>
+        <HBox spacing="16.0">
+            <TextField fx:id="txtBuscarMatricula" promptText="Buscar por matrícula"
+                       styleClass="texto" HBox.hgrow="ALWAYS"/>
+            <ComboBox fx:id="cbTipo" prefWidth="240.0" promptText="Seleccionar tipo"
+                      styleClass="texto"/>
+        </HBox>
+        <TableView fx:id="tablaVehiculos" VBox.vgrow="ALWAYS">
+            <placeholder>
+                <Label text="No hay vehículos para mostrar" styleClass="texto"/>
+            </placeholder>
+        </TableView>
+        <HBox alignment="CENTER_LEFT" spacing="16.0">
+            <Button fx:id="btnBorrar" text="Borrar" styleClass="boton-principal"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox spacing="16.0">
+                <Button fx:id="btnFicha" text="Ficha" onAction="#onFichaClick"
+                        styleClass="boton-principal"/>
+                <Button fx:id="btnAnadir" text="Añadir" onAction="#onAltaClick"
+                        styleClass="boton-destacado"/>
+            </HBox>
+        </HBox>
     </VBox>
 </VBox>
