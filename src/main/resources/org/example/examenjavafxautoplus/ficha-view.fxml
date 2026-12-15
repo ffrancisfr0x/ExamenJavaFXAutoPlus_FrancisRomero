@@ -27,6 +27,7 @@
             <Insets top="24.0" right="32.0" bottom="32.0" left="32.0"/>
         </padding>
         <Label text="Ficha del vehículo" styleClass="titulo"/>
+        <!-- Estos datos se rellenan con el vehículo seleccionado en el listado. -->
         <GridPane hgap="24.0" vgap="12.0">
             <Label text="Matrícula:" styleClass="subtitulo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
             <Label fx:id="lblMatricula" styleClass="texto" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
@@ -40,6 +41,7 @@
             <Label fx:id="lblTelefono" styleClass="texto" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
         </GridPane>
         <Label text="Historial de reparaciones" styleClass="subtitulo"/>
+        <!-- La tabla observa la lista del vehículo y refleja nuevas reparaciones al instante. -->
         <TableView fx:id="tablaReparaciones" VBox.vgrow="ALWAYS">
             <columns>
                 <TableColumn fx:id="colFecha" text="Fecha" prefWidth="180.0"/>
@@ -50,12 +52,14 @@
                 <Label text="Este vehículo todavía no tiene reparaciones" styleClass="texto"/>
             </placeholder>
         </TableView>
+        <!-- Ambos totales se recalculan cuando cambia el historial observable. -->
         <HBox spacing="16.0">
             <Label fx:id="lblNumeroReparaciones" styleClass="texto tarjeta-resumen"
                    maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
             <Label fx:id="lblCosteTotal" styleClass="texto tarjeta-resumen"
                    maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
         </HBox>
+        <!-- Añadir registra una reparación; Volver regresa al listado principal. -->
         <HBox alignment="CENTER_RIGHT" spacing="16.0">
             <Button text="Añadir reparación" onAction="#onAnadirReparacionClick"
                     styleClass="boton-destacado"/>
