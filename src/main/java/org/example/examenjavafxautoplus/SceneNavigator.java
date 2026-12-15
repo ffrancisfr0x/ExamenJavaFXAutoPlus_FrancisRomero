@@ -8,6 +8,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.net.URL;
 
+/** Centraliza la carga de las vistas y el uso de la ventana principal. */
 public class SceneNavigator {
     private static Stage stage;
 
@@ -21,6 +22,7 @@ public class SceneNavigator {
         if (logo == null) {
             throw new IllegalStateException("No se encontró el icono: Logo.png");
         }
+        // Se configura aquí para que el icono se conserve al cambiar de vista.
         stage.getIcons().setAll(new Image(logo.toExternalForm(), 64, 64, true, true));
     }
 
