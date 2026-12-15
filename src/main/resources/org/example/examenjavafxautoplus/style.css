@@ -1,0 +1,96 @@
+.ventana {
+    -fx-background-color: #F2F4F7;
+    -fx-font-family: "System";
+    -fx-font-size: 14pt;
+}
+
+.cabecera {
+    -fx-background-color: #1F3A5F;
+    -fx-alignment: center-left;
+    -fx-spacing: 16;
+    -fx-padding: 16 24 16 24;
+}
+
+.nombre-alumno {
+    -fx-text-fill: white;
+    -fx-font-size: 16pt;
+    -fx-font-weight: bold;
+}
+
+.contenido {
+    -fx-alignment: top-center;
+    -fx-spacing: 20;
+    -fx-padding: 32 24 24 24;
+}
+
+.contenido-principal {
+    -fx-alignment: top-left;
+    -fx-spacing: 20;
+    -fx-padding: 24 32 32 32;
+}
+
+.contenido-principal > .table-view {
+    -fx-min-height: 180;
+}
+
+.tarjeta-resumen {
+    -fx-background-color: white;
+    -fx-background-radius: 4;
+    -fx-border-color: #D1D5DB;
+    -fx-border-radius: 4;
+    -fx-padding: 12;
+}
+
+.titulo {
+    -fx-text-fill: #1F3A5F;
+    -fx-font-size: 22pt;
+    -fx-font-weight: bold;
+}
+
+.subtitulo {
+    -fx-text-fill: #1F3A5F;
+    -fx-font-size: 16pt;
+}
+
+.texto {
+    -fx-text-fill: #111111;
+    -fx-font-size: 14pt;
+}
+
+.boton-principal {
+    -fx-background-color: #1F3A5F;
+    -fx-text-fill: white;
+    -fx-font-size: 14pt;
+    -fx-font-weight: bold;
+    -fx-padding: 10 18 10 18;
+}
+
+.boton-principal:hover {
+    -fx-background-color: #294D7D;
+}
+
+.boton-destacado {
+    -fx-background-color: #F5B700;
+    -fx-text-fill: #111111;
+    -fx-font-size: 14pt;
+    -fx-font-weight: bold;
+    -fx-padding: 10 18 10 18;
+}
+
+.boton-destacado:hover {
+    -fx-background-color: #FFD34D;
+}
+
+.button:focused,
+.text-field:focused,
+.combo-box:focused {
+    -fx-border-color: #F5B700;
+    -fx-border-width: 2;
+}
+
+.list-cell:selected,
+.table-row-cell:selected,
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: #F5B700;
+    -fx-text-fill: #111111;
+}

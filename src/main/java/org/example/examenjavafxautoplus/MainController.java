@@ -1,19 +1,153 @@
 package org.example.examenjavafxautoplus;
 
+import javafx.beans.binding.Bindings;
+import javafx.collections.FXCollections;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.io.IOException;
+import java.math.BigDecimal;
+import java.util.Locale;
+import java.util.function.Predicate;
 
 public class MainController {
+    @FXML
+    private TextField txtBuscarMatricula;
+    @FXML
+    private ComboBox<String> cbTipo;
+    @FXML
+    private TableView<Vehiculo> tablaVehiculos;
+    @FXML
+    private TableColumn<Vehiculo, String> colMatricula;
+    @FXML
+    private TableColumn<Vehiculo, String> colTipo;
+    @FXML
+    private TableColumn<Vehiculo, String> colPropietario;
+    @FXML
+    private Button btnBorrar;
+    @FXML
+    private Button btnFicha;
+    @FXML
+    private Button btnAnadir;
+    @FXML
+    private Label lblCantidadVehiculos;
+    @FXML
+    private Label lblCantidadTurismos;
+    @FXML
+    private Label lblCantidadFurgonetas;
+    @FXML
+    private Label lblCantidadMotos;
+    @FXML
+    private Label lblTotalFacturado;
+
+    @FXML
+    private void initialize() {
+        configurarColumnas();
+        configurarFiltros();
+        configurarResumen();
+        btnBorrar.disableProperty().bind(
+                tablaVehiculos.getSelectionModel().selectedItemProperty().isNull());
+        btnFicha.disableProperty().bind(
+                tablaVehiculos.getSelectionModel().selectedItemProperty().isNull());
+    }
+
+    private void configurarColumnas() {
+        tablaVehiculos.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        colMatricula.setCellValueFactory(new PropertyValueFactory<>("matricula"));
+        colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
+        colPropietario.setCellValueFactory(new PropertyValueFactory<>("propietario"));
+    }
+
+    private void configurarFiltros() {
+        cbTipo.setItems(FXCollections.observableArrayList(
+                "Todos", "Turismo", "Furgoneta", "Moto"));
+        cbTipo.setValue("Todos");
+
+        FilteredList<Vehiculo> vehiculosFiltrados = new FilteredList<>(Data.getVehiculos());
+        vehiculosFiltrados.predicateProperty().bind(Bindings.createObjectBinding(() -> {
+            String matricula = txtBuscarMatricula.getText().trim().toUpperCase(Locale.ROOT);
+            String tipo = cbTipo.getValue();
+            return (Predicate<Vehiculo>) vehiculo ->
+                    vehiculo.getMatricula().toUpperCase(Locale.ROOT).contains(matricula)
+                            && (tipo == null || tipo.equals("Todos") || vehiculo.getTipo().equals(tipo));
+        }, txtBuscarMatricula.textProperty(), cbTipo.valueProperty()));
+
+        SortedList<Vehiculo> vehiculosOrdenados = new SortedList<>(vehiculosFiltrados);
+        vehiculosOrdenados.comparatorProperty().bind(tablaVehiculos.comparatorProperty());
+        tablaVehiculos.setItems(vehiculosOrdenados);
+    }
+
+    private void configurarResumen() {
+        lblCantidadVehiculos.textProperty().bind(Bindings.createStringBinding(
+                () -> "Vehículos: " + Data.getVehiculos().size(), Data.getVehiculos()));
+        lblCantidadTurismos.textProperty().bind(Bindings.createStringBinding(
+                () -> "Turismos: " + contarTipo("Turismo"), Data.getVehiculos()));
+        lblCantidadFurgonetas.textProperty().bind(Bindings.createStringBinding(
+                () -> "Furgonetas: " + contarTipo("Furgoneta"), Data.getVehiculos()));
+        lblCantidadMotos.textProperty().bind(Bindings.createStringBinding(
+                () -> "Motos: " + contarTipo("Moto"), Data.getVehiculos()));
+        lblTotalFacturado.textProperty().bind(Bindings.createStringBinding(
+                () -> "Facturado: " + calcularTotalFacturado().toPlainString().replace(".", ",") + " €",
+                Data.getVehiculos()));
+    }
+
+    private long contarTipo(String tipo) {
+        long cantidad = 0;
+        for (Vehiculo vehiculo : Data.getVehiculos()) {
+            if (vehiculo.getTipo().equals(tipo)) {
+                cantidad++;
+            }
+        }
+        return cantidad;
+    }
+
+    private BigDecimal calcularTotalFacturado() {
+        BigDecimal total = BigDecimal.ZERO;
+        for (Vehiculo vehiculo : Data.getVehiculos()) {
+            for (Reparacion reparacion : vehiculo.getReparaciones()) {
+                total = total.add(reparacion.getImporte());
+            }
+        }
+        return total;
+    }
+
     /** Abre la pantalla para dar de alta un vehículo. */
     @FXML
     private void onAltaClick() throws IOException {
         SceneNavigator.navigateTo("alta-view.fxml", "Alta de vehículo");
     }
 
-    /** Abre la pantalla de ficha del vehículo. */
+    /** Abre la pantalla de ficha del vehículo seleccionado. */
     @FXML
     private void onFichaClick() throws IOException {
         SceneNavigator.navigateTo("ficha-view.fxml", "Ficha del vehículo");
+    }
+
+    /** Pide confirmación antes de quitar el vehículo seleccionado de la lista. */
+    @FXML
+    private void onBorrarClick() {
+        Vehiculo vehiculo = tablaVehiculos.getSelectionModel().getSelectedItem();
+        if (vehiculo == null) {
+            return;
+        }
+
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar borrado");
+        confirmacion.initOwner(btnBorrar.getScene().getWindow());
+        confirmacion.setHeaderText("¿Borrar el vehículo " + vehiculo.getMatricula() + "?");
+        confirmacion.setContentText("Se quitará de la lista junto con sus reparaciones.");
+        if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+            Data.getVehiculos().remove(vehiculo);
+        }
     }
 }
