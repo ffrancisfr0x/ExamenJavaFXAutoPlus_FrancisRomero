@@ -1,6 +1,7 @@
-package org.example.examenjavafxautoplus;
+package org.example.examenjavafxautoplus.controller;
 
 import javafx.fxml.FXML;
+import org.example.examenjavafxautoplus.SceneNavigator;
 
 import java.io.IOException;
 

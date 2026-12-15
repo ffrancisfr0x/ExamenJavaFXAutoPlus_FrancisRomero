@@ -9,7 +9,7 @@
 
 <VBox prefWidth="720.0" prefHeight="480.0" styleClass="ventana" stylesheets="@style.css"
       xmlns:fx="http://javafx.com/fxml"
-      fx:controller="org.example.examenjavafxautoplus.FichaController">
+      fx:controller="org.example.examenjavafxautoplus.controller.FichaController">
     <HBox styleClass="cabecera">
         <ImageView fitHeight="64.0" preserveRatio="true" smooth="true">
             <image>
