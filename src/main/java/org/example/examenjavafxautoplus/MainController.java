@@ -1,8 +1,5 @@
 package org.example.examenjavafxautoplus;
 
-import javafx.collections.FXCollections;
-import javafx.collections.transformation.FilteredList;
-import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -14,8 +11,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 
 public class MainController {
     @FXML
@@ -29,13 +24,7 @@ public class MainController {
     @FXML
     private TableColumn<Vehiculo, String> colTipo;
     @FXML
-    private TableColumn<Vehiculo, String> colFechaMatriculacion;
-    @FXML
     private TableColumn<Vehiculo, String> colPropietario;
-    @FXML
-    private TableColumn<Vehiculo, String> colTelefono;
-    @FXML
-    private TableColumn<Vehiculo, String> colReparaciones;
     @FXML
     private Button btnBorrar;
     @FXML
@@ -46,7 +35,7 @@ public class MainController {
     @FXML
     private void initialize() {
         configurarColumnas();
-        configurarFiltros();
+        tablaVehiculos.setItems(Data.getVehiculos());
         btnBorrar.disableProperty().bind(
                 tablaVehiculos.getSelectionModel().selectedItemProperty().isNull());
         btnFicha.disableProperty().bind(
@@ -56,56 +45,7 @@ public class MainController {
     private void configurarColumnas() {
         colMatricula.setCellValueFactory(new PropertyValueFactory<>("matricula"));
         colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
-        colFechaMatriculacion.setCellValueFactory(dato ->
-                new javafx.beans.property.SimpleStringProperty(
-                        dato.getValue().getFechaMatriculacion() == null
-                                ? "Sin fecha"
-                                : dato.getValue().getFechaMatriculacion().toString()));
         colPropietario.setCellValueFactory(new PropertyValueFactory<>("propietario"));
-        colTelefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
-        colReparaciones.setCellValueFactory(dato ->
-                new javafx.beans.property.SimpleStringProperty(
-                        resumirReparaciones(dato.getValue().getReparaciones())));
-    }
-
-    private void configurarFiltros() {
-        cbTipo.setItems(FXCollections.observableArrayList(
-                "Todos", "Turismo", "Furgoneta", "Moto"));
-        cbTipo.setValue("Todos");
-
-        FilteredList<Vehiculo> vehiculosFiltrados =
-                new FilteredList<>(Data.getVehiculos(), vehiculo -> true);
-        txtBuscarMatricula.textProperty().addListener((observable, anterior, nuevo) ->
-                aplicarFiltros(vehiculosFiltrados));
-        cbTipo.valueProperty().addListener((observable, anterior, nuevo) ->
-                aplicarFiltros(vehiculosFiltrados));
-
-        SortedList<Vehiculo> vehiculosOrdenados = new SortedList<>(vehiculosFiltrados);
-        vehiculosOrdenados.comparatorProperty().bind(tablaVehiculos.comparatorProperty());
-        tablaVehiculos.setItems(vehiculosOrdenados);
-    }
-
-    private void aplicarFiltros(FilteredList<Vehiculo> vehiculosFiltrados) {
-        String matricula = txtBuscarMatricula.getText().trim().toLowerCase();
-        String tipo = cbTipo.getValue();
-        vehiculosFiltrados.setPredicate(vehiculo ->
-                vehiculo.getMatricula().toLowerCase().contains(matricula)
-                        && (tipo == null || tipo.equals("Todos") || vehiculo.getTipo().equals(tipo)));
-    }
-
-    private String resumirReparaciones(List<Reparacion> reparaciones) {
-        if (reparaciones.isEmpty()) {
-            return "Sin reparaciones";
-        }
-
-        List<String> resumenes = new ArrayList<>();
-        for (Reparacion reparacion : reparaciones) {
-            resumenes.add(String.format("%s: %s (%s €)",
-                    reparacion.getFecha(),
-                    reparacion.getMotivo(),
-                    reparacion.getImporte().toPlainString().replace(".", ",")));
-        }
-        return String.join(" | ", resumenes);
     }
 
     /** Abre la pantalla para dar de alta un vehículo. */

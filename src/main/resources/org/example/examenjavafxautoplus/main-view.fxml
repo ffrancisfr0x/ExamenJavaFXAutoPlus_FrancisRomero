@@ -35,10 +35,7 @@
             <columns>
                 <TableColumn fx:id="colMatricula" text="Matrícula" prefWidth="110.0"/>
                 <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100.0"/>
-                <TableColumn fx:id="colFechaMatriculacion" text="Fecha matriculación" prefWidth="150.0"/>
                 <TableColumn fx:id="colPropietario" text="Propietario" prefWidth="160.0"/>
-                <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="120.0"/>
-                <TableColumn fx:id="colReparaciones" text="Reparaciones" prefWidth="360.0"/>
             </columns>
             <placeholder>
                 <Label text="No hay vehículos para mostrar" styleClass="texto"/>
