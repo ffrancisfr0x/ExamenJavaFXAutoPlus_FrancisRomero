@@ -23,6 +23,7 @@ public class Vehiculo {
     public Vehiculo(String matricula, String tipo, LocalDate fechaMatriculacion,
                     String propietario, String telefono, List<Reparacion> reparaciones) {
         // Las reglas se comprueban también aquí para proteger el modelo aunque no se use el formulario.
+        // Se normaliza la matrícula antes de validarla para admitir minúsculas.
         if (matricula == null || !matricula.trim().toUpperCase(Locale.ROOT).matches("\\d{4}[A-Z]{3}")) {
             throw new IllegalArgumentException("La matrícula debe tener 4 números seguidos de 3 letras (ejemplo: 2468GHI).");
         }
@@ -44,6 +45,7 @@ public class Vehiculo {
         if (reparaciones == null) {
             throw new IllegalArgumentException("La lista de reparaciones no puede ser nula.");
         }
+        // Una reparación nula rompería el historial al mostrar sus datos en la tabla.
         for (Reparacion reparacion : reparaciones) {
             if (reparacion == null) {
                 throw new IllegalArgumentException("La lista no puede contener reparaciones nulas.");
