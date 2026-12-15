@@ -102,7 +102,8 @@ public class MainController {
         lblCantidadMotos.textProperty().bind(Bindings.createStringBinding(
                 () -> "Motos: " + contarTipo("Moto"), Data.getVehiculos()));
         lblTotalFacturado.textProperty().bind(Bindings.createStringBinding(
-                () -> "Facturado: " + calcularTotalFacturado().toPlainString().replace(".", ",") + " €",
+                () -> "Facturado: " + String.format(Locale.forLanguageTag("es-ES"),
+                        "%.2f €", calcularTotalFacturado().doubleValue()),
                 Data.getVehiculos()));
     }
 
@@ -120,7 +121,7 @@ public class MainController {
         BigDecimal total = BigDecimal.ZERO;
         for (Vehiculo vehiculo : Data.getVehiculos()) {
             for (Reparacion reparacion : vehiculo.getReparaciones()) {
-                total = total.add(reparacion.getImporte());
+                total = total.add(BigDecimal.valueOf(reparacion.getImporte()));
             }
         }
         return total;
