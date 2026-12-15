@@ -61,12 +61,14 @@ public class MainController {
         configurarColumnas();
         configurarFiltros();
         configurarResumen();
+        // Sin una fila seleccionada no tiene sentido abrir ficha ni borrar.
         btnBorrar.disableProperty().bind(
                 tablaVehiculos.getSelectionModel().selectedItemProperty().isNull());
         btnFicha.disableProperty().bind(
                 tablaVehiculos.getSelectionModel().selectedItemProperty().isNull());
     }
 
+    /** Enlaza las columnas con los getters del modelo y reparte el ancho disponible. */
     private void configurarColumnas() {
         tablaVehiculos.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         colMatricula.setCellValueFactory(new PropertyValueFactory<>("matricula"));
@@ -74,6 +76,7 @@ public class MainController {
         colPropietario.setCellValueFactory(new PropertyValueFactory<>("propietario"));
     }
 
+    /** Combina búsqueda parcial de matrícula y filtro de tipo en una lista ordenable. */
     private void configurarFiltros() {
         cbTipo.setItems(FXCollections.observableArrayList("Todos"));
         cbTipo.getItems().addAll(Vehiculo.TIPOS);
@@ -84,6 +87,7 @@ public class MainController {
         vehiculosFiltrados.predicateProperty().bind(Bindings.createObjectBinding(() -> {
             String matricula = txtBuscarMatricula.getText().trim().toUpperCase(Locale.ROOT);
             String tipo = cbTipo.getValue();
+            // La matrícula se normaliza para que la búsqueda no dependa de mayúsculas.
             return (Predicate<Vehiculo>) vehiculo ->
                     vehiculo.getMatricula().toUpperCase(Locale.ROOT).contains(matricula)
                             && (tipo == null || tipo.equals("Todos") || vehiculo.getTipo().equals(tipo));
@@ -94,6 +98,7 @@ public class MainController {
         tablaVehiculos.setItems(vehiculosOrdenados);
     }
 
+    /** Enlaza el resumen a la lista para actualizarlo tras altas o bajas. */
     private void configurarResumen() {
         // Los bindings mantienen los contadores actualizados al cambiar la lista observable.
         lblCantidadVehiculos.textProperty().bind(Bindings.createStringBinding(
@@ -110,6 +115,7 @@ public class MainController {
                 Data.getVehiculos()));
     }
 
+    /** Cuenta cuántos vehículos hay del tipo indicado. */
     private long contarTipo(String tipo) {
         long cantidad = 0;
         for (Vehiculo vehiculo : Data.getVehiculos()) {
@@ -120,6 +126,7 @@ public class MainController {
         return cantidad;
     }
 
+    /** Suma el importe de todas las reparaciones de todos los vehículos. */
     private BigDecimal calcularTotalFacturado() {
         BigDecimal total = BigDecimal.ZERO;
         for (Vehiculo vehiculo : Data.getVehiculos()) {
@@ -157,6 +164,7 @@ public class MainController {
         }
     }
 
+    /** Carga la ficha y le entrega el vehículo que se seleccionó en la tabla. */
     private void abrirFicha(Vehiculo vehiculo) throws IOException {
         FichaController controlador = SceneNavigator.navigateTo(
                 "ficha-view.fxml", "Ficha del vehículo");
@@ -177,6 +185,7 @@ public class MainController {
         confirmacion.initOwner(btnBorrar.getScene().getWindow());
         confirmacion.setHeaderText("¿Borrar el vehículo " + vehiculo.getMatricula() + "?");
         confirmacion.setContentText("Se quitará de la lista junto con sus reparaciones.");
+        // Solo se modifica la lista si el usuario confirma explícitamente.
         if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
             Data.eliminarVehiculo(vehiculo);
         }
