@@ -41,6 +41,29 @@
     -fx-padding: 12;
 }
 
+.tarjeta-formulario {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: #D1D5DB;
+    -fx-border-radius: 6;
+    -fx-padding: 24;
+}
+
+.tarjeta-formulario .text-field,
+.tarjeta-formulario .combo-box,
+.tarjeta-formulario .date-picker {
+    -fx-pref-height: 40;
+}
+
+.campo-error {
+    -fx-border-color: #C62828;
+    -fx-border-width: 2;
+}
+
+.mensaje-error {
+    -fx-text-fill: #B71C1C;
+}
+
 .titulo {
     -fx-text-fill: #1F3A5F;
     -fx-font-size: 22pt;
