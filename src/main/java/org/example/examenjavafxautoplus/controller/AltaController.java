@@ -17,6 +17,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Locale;
 
+/** Controla la validación y el alta de vehículos desde su formulario. */
 public class AltaController {
     @FXML
     private TextField txtMatricula;
@@ -35,6 +36,7 @@ public class AltaController {
 
     @FXML
     private void initialize() {
+        // Los tipos se comparten con el modelo para evitar opciones distintas.
         cbTipo.getItems().setAll(Vehiculo.TIPOS);
     }
 
@@ -62,6 +64,7 @@ public class AltaController {
     private boolean validarFormulario() {
         limpiarErrores();
         StringBuilder errores = new StringBuilder();
+        // Se revisan todos los campos para mostrar todos los problemas de una vez.
         validarMatricula(errores);
         validarTipo(errores);
         validarPropietario(errores);
