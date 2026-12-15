@@ -74,6 +74,7 @@ public class FichaController {
         colImporte.setCellValueFactory(dato ->
                 new SimpleStringProperty(String.format(Locale.forLanguageTag("es-ES"),
                         "%.2f €", dato.getValue().getImporte())));
+        // La misma lista alimenta la tabla y los bindings de los totales.
         tablaReparaciones.setItems(vehiculo.getReparaciones());
         lblNumeroReparaciones.textProperty().bind(Bindings.createStringBinding(
                 () -> "Reparaciones: " + vehiculo.getReparaciones().size(),
@@ -107,6 +108,7 @@ public class FichaController {
         }
     }
 
+    /** Prepara el formulario y evita cerrar el diálogo si hay errores. */
     private Dialog<Reparacion> crearDialogoReparacion() {
         Dialog<Reparacion> dialogo = new Dialog<>();
         dialogo.setTitle("Registrar reparación");
@@ -138,6 +140,7 @@ public class FichaController {
         return dialogo;
     }
 
+    /** Organiza campos y mensaje en columnas con ancho suficiente para envolver avisos. */
     private GridPane crearFormularioReparacion(DatePicker dpFecha, TextField txtMotivo,
                                                 TextField txtImporte, Label lblError) {
         GridPane formulario = new GridPane();
@@ -163,6 +166,7 @@ public class FichaController {
         return formulario;
     }
 
+    /** Comprueba todos los campos y presenta juntos los errores encontrados. */
     private boolean validarReparacion(DatePicker dpFecha, TextField txtMotivo,
                                        TextField txtImporte, Label lblError) {
         lblError.setText("");
@@ -188,11 +192,13 @@ public class FichaController {
         return errores.isEmpty();
     }
 
+    /** Acepta coma o punto decimal y descarta importes no finitos o no positivos. */
     private boolean esImporteValido(String texto) {
         if (texto == null || texto.isBlank()) {
             return false;
         }
         try {
+            // Double.parseDouble solo entiende punto, por eso se normaliza la coma.
             double importe = Double.parseDouble(texto.trim().replace(",", "."));
             return Double.isFinite(importe) && importe > 0;
         } catch (NumberFormatException e) {
@@ -200,6 +206,7 @@ public class FichaController {
         }
     }
 
+    /** Aplica el estilo de error una sola vez al control. */
     private void marcarError(javafx.scene.control.Control campo) {
         if (!campo.getStyleClass().contains("campo-error")) {
             campo.getStyleClass().add("campo-error");
