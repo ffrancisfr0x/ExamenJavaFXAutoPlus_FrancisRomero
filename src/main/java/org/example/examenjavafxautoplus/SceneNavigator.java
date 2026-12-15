@@ -1,0 +1,39 @@
+package org.example.examenjavafxautoplus;
+
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.net.URL;
+
+public class SceneNavigator {
+    private static Stage stage;
+
+    private SceneNavigator() {
+    }
+
+    /** Configura la ventana que compartirán todas las vistas. */
+    public static void setStage(Stage stage) {
+        SceneNavigator.stage = stage;
+    }
+
+    /** Carga una vista y devuelve su controlador para poder pasarle datos. */
+    public static <T> T navigateTo(String fxml, String titulo) throws IOException {
+        if (stage == null) {
+            throw new IllegalStateException("La ventana principal todavía no se ha configurado.");
+        }
+
+        URL recurso = SceneNavigator.class.getResource(fxml);
+        if (recurso == null) {
+            throw new IOException("No se encontró la vista: " + fxml);
+        }
+
+        FXMLLoader loader = new FXMLLoader(recurso);
+        Scene scene = new Scene(loader.load());
+        stage.setTitle(titulo);
+        stage.setScene(scene);
+        stage.show();
+        return loader.getController();
+    }
+}
