@@ -16,7 +16,9 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Priority;
 import org.example.examenjavafxautoplus.SceneNavigator;
 import org.example.examenjavafxautoplus.model.Reparacion;
 import org.example.examenjavafxautoplus.model.Vehiculo;
@@ -107,6 +109,7 @@ public class FichaController {
         Dialog<Reparacion> dialogo = new Dialog<>();
         dialogo.setTitle("Registrar reparación");
         dialogo.initOwner(tablaReparaciones.getScene().getWindow());
+        dialogo.getDialogPane().setPrefWidth(600);
         ButtonType guardar = new ButtonType("Guardar", ButtonBar.ButtonData.OK_DONE);
         dialogo.getDialogPane().getButtonTypes().addAll(guardar, ButtonType.CANCEL);
 
@@ -138,6 +141,12 @@ public class FichaController {
         formulario.setHgap(12);
         formulario.setVgap(12);
         formulario.setPadding(new Insets(16));
+        formulario.setPrefWidth(560);
+        ColumnConstraints columnaEtiquetas = new ColumnConstraints(100);
+        ColumnConstraints columnaCampos = new ColumnConstraints(420);
+        columnaCampos.setHgrow(Priority.ALWAYS);
+        columnaCampos.setFillWidth(true);
+        formulario.getColumnConstraints().addAll(columnaEtiquetas, columnaCampos);
         txtMotivo.setPromptText("Motivo de la reparación");
         txtImporte.setPromptText("Importe en euros");
         formulario.add(new Label("Fecha *"), 0, 0);
