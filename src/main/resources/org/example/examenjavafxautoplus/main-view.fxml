@@ -35,7 +35,8 @@
             <ComboBox fx:id="cbTipo" prefWidth="240.0" promptText="Seleccionar tipo"
                       styleClass="texto"/>
         </HBox>
-        <TableView fx:id="tablaVehiculos" VBox.vgrow="ALWAYS">
+        <TableView fx:id="tablaVehiculos" VBox.vgrow="ALWAYS"
+                   onMouseClicked="#onVehiculoDobleClick">
             <columns>
                 <TableColumn fx:id="colMatricula" text="Matrícula" prefWidth="260.0"/>
                 <TableColumn fx:id="colTipo" text="Tipo" prefWidth="260.0"/>
