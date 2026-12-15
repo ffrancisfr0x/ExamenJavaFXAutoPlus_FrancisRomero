@@ -62,6 +62,7 @@ public class MainController {
     }
 
     private void configurarColumnas() {
+        tablaVehiculos.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         colMatricula.setCellValueFactory(new PropertyValueFactory<>("matricula"));
         colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
         colPropietario.setCellValueFactory(new PropertyValueFactory<>("propietario"));
