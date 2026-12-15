@@ -23,6 +23,15 @@
     -fx-padding: 32 24 24 24;
 }
 
+.contenido-principal {
+    -fx-alignment: top-left;
+    -fx-spacing: 16;
+}
+
+.contenido-principal > .table-view {
+    -fx-min-height: 180;
+}
+
 .titulo {
     -fx-text-fill: #1F3A5F;
     -fx-font-size: 22pt;
