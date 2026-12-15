@@ -95,8 +95,9 @@ public class MainController {
 
         Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
         confirmacion.setTitle("Confirmar borrado");
+        confirmacion.initOwner(btnBorrar.getScene().getWindow());
         confirmacion.setHeaderText("¿Borrar el vehículo " + vehiculo.getMatricula() + "?");
-        confirmacion.setContentText("Esta acción también quitará sus reparaciones de la lista.");
+        confirmacion.setContentText("Se quitará de la lista junto con sus reparaciones.");
         if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
             Data.getVehiculos().remove(vehiculo);
         }
