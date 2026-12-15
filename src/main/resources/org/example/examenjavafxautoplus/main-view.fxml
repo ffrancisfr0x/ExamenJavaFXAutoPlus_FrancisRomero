@@ -6,6 +6,7 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
@@ -23,7 +24,10 @@
         </ImageView>
         <Label text="Francis Romero Flores" styleClass="nombre-alumno"/>
     </HBox>
-    <VBox styleClass="contenido contenido-principal" VBox.vgrow="ALWAYS">
+    <VBox spacing="20.0" styleClass="contenido contenido-principal" VBox.vgrow="ALWAYS">
+        <padding>
+            <Insets top="24.0" right="32.0" bottom="32.0" left="32.0"/>
+        </padding>
         <Label text="Gestión de vehículos" styleClass="titulo"/>
         <HBox spacing="16.0">
             <TextField fx:id="txtBuscarMatricula" promptText="Buscar por matrícula"
@@ -41,7 +45,7 @@
                 <Label text="No hay vehículos para mostrar" styleClass="texto"/>
             </placeholder>
         </TableView>
-        <VBox spacing="8.0">
+        <VBox spacing="12.0">
             <Label text="Resumen del taller" styleClass="subtitulo"/>
             <HBox spacing="12.0">
                 <Label fx:id="lblCantidadVehiculos" styleClass="texto tarjeta-resumen"
