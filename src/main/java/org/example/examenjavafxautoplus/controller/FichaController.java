@@ -24,6 +24,7 @@ import org.example.examenjavafxautoplus.model.Vehiculo;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.Locale;
 
 public class FichaController {
     @FXML
@@ -68,22 +69,22 @@ public class FichaController {
                 new SimpleStringProperty(dato.getValue().getFecha().toString()));
         colMotivo.setCellValueFactory(new PropertyValueFactory<>("motivo"));
         colImporte.setCellValueFactory(dato ->
-                new SimpleStringProperty(dato.getValue().getImporte().toPlainString()
-                        .replace(".", ",") + " €"));
+                new SimpleStringProperty(String.format(Locale.forLanguageTag("es-ES"),
+                        "%.2f €", dato.getValue().getImporte())));
         tablaReparaciones.setItems(vehiculo.getReparaciones());
         lblNumeroReparaciones.textProperty().bind(Bindings.createStringBinding(
                 () -> "Reparaciones: " + vehiculo.getReparaciones().size(),
                 vehiculo.getReparaciones()));
         lblCosteTotal.textProperty().bind(Bindings.createStringBinding(
-                () -> "Coste total: " + calcularCosteTotal().toPlainString()
-                        .replace(".", ",") + " €",
+                () -> "Coste total: " + String.format(Locale.forLanguageTag("es-ES"),
+                        "%.2f €", calcularCosteTotal()),
                 vehiculo.getReparaciones()));
     }
 
     private BigDecimal calcularCosteTotal() {
         BigDecimal total = BigDecimal.ZERO;
         for (Reparacion reparacion : vehiculoActual.getReparaciones()) {
-            total = total.add(reparacion.getImporte());
+            total = total.add(BigDecimal.valueOf(reparacion.getImporte()));
         }
         return total;
     }
@@ -124,7 +125,7 @@ public class FichaController {
         });
         dialogo.setResultConverter(boton -> boton == guardar
                 ? new Reparacion(dpFecha.getValue(), txtMotivo.getText(),
-                new BigDecimal(txtImporte.getText().trim().replace(",", ".")))
+                Double.parseDouble(txtImporte.getText().trim().replace(",", ".")))
                 : null);
         return dialogo;
     }
@@ -176,7 +177,8 @@ public class FichaController {
             return false;
         }
         try {
-            return new BigDecimal(texto.trim().replace(",", ".")).signum() > 0;
+            double importe = Double.parseDouble(texto.trim().replace(",", "."));
+            return Double.isFinite(importe) && importe > 0;
         } catch (NumberFormatException e) {
             return false;
         }
