@@ -1,22 +1,21 @@
 package org.example.examenjavafxautoplus.model;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public class Reparacion {
     private final LocalDate fecha;
     private final String motivo;
-    private final BigDecimal importe;
+    private final Double importe;
 
     /** Crea una reparación con fecha, motivo e importe. */
-    public Reparacion(LocalDate fecha, String motivo, BigDecimal importe) {
+    public Reparacion(LocalDate fecha, String motivo, Double importe) {
         if (fecha == null || fecha.isAfter(LocalDate.now())) {
             throw new IllegalArgumentException("La fecha de reparación debe ser válida y no futura.");
         }
         if (motivo == null || motivo.isBlank() || motivo.trim().length() > 100) {
             throw new IllegalArgumentException("El motivo es obligatorio y no puede superar 100 caracteres.");
         }
-        if (importe == null || importe.signum() <= 0) {
+        if (importe == null || !Double.isFinite(importe) || importe <= 0) {
             throw new IllegalArgumentException("El importe debe ser mayor que cero.");
         }
         this.fecha = fecha;
@@ -35,7 +34,7 @@ public class Reparacion {
     }
 
     /** Devuelve el importe de la reparación en euros. */
-    public BigDecimal getImporte() {
+    public Double getImporte() {
         return importe;
     }
 }
