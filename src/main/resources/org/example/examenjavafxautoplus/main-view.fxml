@@ -29,12 +29,14 @@
             <Insets top="24.0" right="32.0" bottom="32.0" left="32.0"/>
         </padding>
         <Label text="Gestión de vehículos" styleClass="titulo"/>
+        <!-- Los dos controles filtran la misma tabla desde el controlador. -->
         <HBox spacing="16.0">
             <TextField fx:id="txtBuscarMatricula" promptText="Buscar por matrícula"
                        styleClass="texto" HBox.hgrow="ALWAYS"/>
             <ComboBox fx:id="cbTipo" prefWidth="240.0" promptText="Seleccionar tipo"
                       styleClass="texto"/>
         </HBox>
+        <!-- El doble clic en una fila abre la ficha del vehículo. -->
         <TableView fx:id="tablaVehiculos" VBox.vgrow="ALWAYS"
                    onMouseClicked="#onVehiculoDobleClick">
             <columns>
@@ -46,6 +48,7 @@
                 <Label text="No hay vehículos para mostrar" styleClass="texto"/>
             </placeholder>
         </TableView>
+        <!-- Los contadores y la facturación se actualizan con los datos observables. -->
         <VBox spacing="12.0">
             <Label text="Resumen del taller" styleClass="subtitulo"/>
             <HBox spacing="12.0">
@@ -61,6 +64,7 @@
                        maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
             </HBox>
         </VBox>
+        <!-- Borrar queda a la izquierda; navegación y alta, a la derecha. -->
         <HBox alignment="CENTER_LEFT" spacing="16.0">
             <Button fx:id="btnBorrar" text="Borrar" styleClass="boton-principal"
                     onAction="#onBorrarClick"/>
