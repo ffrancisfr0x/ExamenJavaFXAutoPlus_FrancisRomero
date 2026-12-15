@@ -1,0 +1,157 @@
+package org.example.examenjavafxautoplus.controller;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Control;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import org.example.examenjavafxautoplus.SceneNavigator;
+import org.example.examenjavafxautoplus.data.Data;
+import org.example.examenjavafxautoplus.model.Vehiculo;
+
+import java.io.IOException;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Locale;
+
+public class AltaController {
+    @FXML
+    private TextField txtMatricula;
+    @FXML
+    private ComboBox<String> cbTipo;
+    @FXML
+    private DatePicker dpFechaMatriculacion;
+    @FXML
+    private TextField txtPropietario;
+    @FXML
+    private TextField txtTelefono;
+    @FXML
+    private Label lblError;
+    @FXML
+    private Button btnGuardar;
+
+    @FXML
+    private void initialize() {
+        cbTipo.getItems().setAll(Vehiculo.TIPOS);
+    }
+
+    /** Valida el formulario y añade el vehículo a la lista local. */
+    @FXML
+    private void onGuardarClick() throws IOException {
+        if (!validarFormulario()) {
+            return;
+        }
+        String matricula = txtMatricula.getText().trim();
+        String propietario = txtPropietario.getText().trim();
+        String telefono = txtTelefono.getText().trim();
+        try {
+            Vehiculo vehiculo = new Vehiculo(matricula, cbTipo.getValue(),
+                    dpFechaMatriculacion.getValue(), propietario, telefono, List.of());
+            Data.agregarVehiculo(vehiculo);
+        } catch (IllegalArgumentException e) {
+            lblError.setText(e.getMessage());
+            return;
+        }
+        mostrarConfirmacion();
+        SceneNavigator.navigateTo("main-view.fxml", "Gestión de vehículos");
+    }
+
+    private boolean validarFormulario() {
+        limpiarErrores();
+        StringBuilder errores = new StringBuilder();
+        validarMatricula(errores);
+        validarTipo(errores);
+        validarPropietario(errores);
+        validarFecha(errores);
+        validarTelefono(errores);
+
+        lblError.setText(errores.toString().trim());
+        return errores.isEmpty();
+    }
+
+    private void validarMatricula(StringBuilder errores) {
+        String matricula = txtMatricula.getText().trim().toUpperCase(Locale.ROOT);
+        if (matricula.isBlank()) {
+            agregarError(errores, txtMatricula, "La matrícula es obligatoria. ");
+        } else if (matricula.length() > 10
+                || !matricula.matches("(?=.*[A-Z])(?=.*\\d)[A-Z\\d-]+")) {
+            agregarError(errores, txtMatricula,
+                    "La matrícula debe incluir letras y números y tener hasta 10 caracteres. ");
+        } else if (Data.existeMatricula(matricula)) {
+            agregarError(errores, txtMatricula, "Ya existe un vehículo con esa matrícula. ");
+        }
+    }
+
+    private void validarTipo(StringBuilder errores) {
+        if (cbTipo.getValue() == null) {
+            agregarError(errores, cbTipo, "Selecciona un tipo. ");
+        } else if (!Vehiculo.TIPOS.contains(cbTipo.getValue())) {
+            agregarError(errores, cbTipo, "El tipo seleccionado no es válido. ");
+        }
+    }
+
+    private void validarPropietario(StringBuilder errores) {
+        String propietario = txtPropietario.getText().trim();
+        if (propietario.isBlank()) {
+            agregarError(errores, txtPropietario, "El propietario es obligatorio. ");
+        } else if (propietario.length() > 100
+                || !propietario.matches("[\\p{L}\\p{M} .'-]{2,100}")
+                || !propietario.matches(".*[\\p{L}].*")) {
+            agregarError(errores, txtPropietario,
+                    "Escribe un nombre válido de hasta 100 caracteres. ");
+        }
+    }
+
+    private void validarFecha(StringBuilder errores) {
+        LocalDate fecha = dpFechaMatriculacion.getValue();
+        if (fecha != null && fecha.isAfter(LocalDate.now())) {
+            agregarError(errores, dpFechaMatriculacion,
+                    "La fecha de matriculación no puede ser futura. ");
+        }
+    }
+
+    private void validarTelefono(StringBuilder errores) {
+        String telefono = txtTelefono.getText().trim();
+        if (!telefono.isBlank() && (!telefono.matches("\\d+") || telefono.length() > 15)) {
+            agregarError(errores, txtTelefono, "El teléfono solo admite hasta 15 números. ");
+        }
+    }
+
+    private void agregarError(StringBuilder errores, Control campo, String mensaje) {
+        marcarError(campo);
+        errores.append(mensaje);
+    }
+
+    private void limpiarErrores() {
+        lblError.setText("");
+        txtMatricula.getStyleClass().remove("campo-error");
+        cbTipo.getStyleClass().remove("campo-error");
+        dpFechaMatriculacion.getStyleClass().remove("campo-error");
+        txtPropietario.getStyleClass().remove("campo-error");
+        txtTelefono.getStyleClass().remove("campo-error");
+    }
+
+    private void marcarError(Control campo) {
+        if (!campo.getStyleClass().contains("campo-error")) {
+            campo.getStyleClass().add("campo-error");
+        }
+    }
+
+    private void mostrarConfirmacion() {
+        Alert aviso = new Alert(Alert.AlertType.INFORMATION);
+        aviso.setTitle("Vehículo añadido");
+        aviso.setHeaderText(null);
+        aviso.setContentText("El vehículo se ha añadido correctamente.");
+        aviso.initOwner(btnGuardar.getScene().getWindow());
+        aviso.showAndWait();
+    }
+
+    /** Cancela el alta y vuelve al listado de vehículos. */
+    @FXML
+    private void onCancelarClick() throws IOException {
+        SceneNavigator.navigateTo("main-view.fxml", "Gestión de vehículos");
+    }
+}

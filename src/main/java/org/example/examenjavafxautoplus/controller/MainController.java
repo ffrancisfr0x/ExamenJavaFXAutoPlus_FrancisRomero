@@ -1,4 +1,4 @@
-package org.example.examenjavafxautoplus;
+package org.example.examenjavafxautoplus.controller;
 
 import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
@@ -14,6 +14,10 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import org.example.examenjavafxautoplus.SceneNavigator;
+import org.example.examenjavafxautoplus.data.Data;
+import org.example.examenjavafxautoplus.model.Reparacion;
+import org.example.examenjavafxautoplus.model.Vehiculo;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -69,8 +73,8 @@ public class MainController {
     }
 
     private void configurarFiltros() {
-        cbTipo.setItems(FXCollections.observableArrayList(
-                "Todos", "Turismo", "Furgoneta", "Moto"));
+        cbTipo.setItems(FXCollections.observableArrayList("Todos"));
+        cbTipo.getItems().addAll(Vehiculo.TIPOS);
         cbTipo.setValue("Todos");
 
         FilteredList<Vehiculo> vehiculosFiltrados = new FilteredList<>(Data.getVehiculos());
@@ -147,7 +151,7 @@ public class MainController {
         confirmacion.setHeaderText("¿Borrar el vehículo " + vehiculo.getMatricula() + "?");
         confirmacion.setContentText("Se quitará de la lista junto con sus reparaciones.");
         if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
-            Data.getVehiculos().remove(vehiculo);
+            Data.eliminarVehiculo(vehiculo);
         }
     }
 }

@@ -1,7 +1,9 @@
-package org.example.examenjavafxautoplus;
+package org.example.examenjavafxautoplus.data;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import org.example.examenjavafxautoplus.model.Reparacion;
+import org.example.examenjavafxautoplus.model.Vehiculo;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -10,13 +12,44 @@ import java.util.List;
 
 public final class Data {
     private static final ObservableList<Vehiculo> vehiculos = crearVehiculos();
+    private static final ObservableList<Vehiculo> vehiculosVista =
+            FXCollections.unmodifiableObservableList(vehiculos);
 
     private Data() {
     }
 
     /** Devuelve la lista local compartida de vehículos. */
     public static ObservableList<Vehiculo> getVehiculos() {
-        return vehiculos;
+        return vehiculosVista;
+    }
+
+    /** Comprueba si ya existe un vehículo con la matrícula indicada. */
+    public static boolean existeMatricula(String matricula) {
+        if (matricula == null || matricula.isBlank()) {
+            return false;
+        }
+        for (Vehiculo vehiculo : vehiculos) {
+            if (vehiculo.getMatricula().equalsIgnoreCase(matricula.trim())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Añade un vehículo nuevo si su matrícula todavía no está registrada. */
+    public static void agregarVehiculo(Vehiculo vehiculo) {
+        if (vehiculo == null) {
+            throw new IllegalArgumentException("El vehículo no puede ser nulo.");
+        }
+        if (existeMatricula(vehiculo.getMatricula())) {
+            throw new IllegalArgumentException("Ya existe un vehículo con esa matrícula.");
+        }
+        vehiculos.add(vehiculo);
+    }
+
+    /** Quita un vehículo de la lista local. */
+    public static void eliminarVehiculo(Vehiculo vehiculo) {
+        vehiculos.remove(vehiculo);
     }
 
     private static ObservableList<Vehiculo> crearVehiculos() {
