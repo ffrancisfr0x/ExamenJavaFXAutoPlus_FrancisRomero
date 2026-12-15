@@ -2,6 +2,7 @@ package org.example.examenjavafxautoplus.model;
 
 import java.time.LocalDate;
 
+/** Representa una reparación asociada al historial de un vehículo. */
 public class Reparacion {
     private final LocalDate fecha;
     private final String motivo;
@@ -9,6 +10,7 @@ public class Reparacion {
 
     /** Crea una reparación con fecha, motivo e importe. */
     public Reparacion(LocalDate fecha, String motivo, Double importe) {
+        // Se impiden datos imposibles para mantener válido el historial en memoria.
         if (fecha == null || fecha.isAfter(LocalDate.now())) {
             throw new IllegalArgumentException("La fecha de reparación debe ser válida y no futura.");
         }
