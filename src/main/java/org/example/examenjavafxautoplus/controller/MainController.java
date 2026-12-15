@@ -14,6 +14,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.MouseEvent;
 import org.example.examenjavafxautoplus.SceneNavigator;
 import org.example.examenjavafxautoplus.data.Data;
 import org.example.examenjavafxautoplus.model.Reparacion;
@@ -134,7 +135,27 @@ public class MainController {
     /** Abre la pantalla de ficha del vehículo seleccionado. */
     @FXML
     private void onFichaClick() throws IOException {
-        SceneNavigator.navigateTo("ficha-view.fxml", "Ficha del vehículo");
+        Vehiculo vehiculo = tablaVehiculos.getSelectionModel().getSelectedItem();
+        if (vehiculo != null) {
+            abrirFicha(vehiculo);
+        }
+    }
+
+    /** Abre la ficha al hacer doble clic en una fila del listado. */
+    @FXML
+    private void onVehiculoDobleClick(MouseEvent evento) throws IOException {
+        if (evento.getClickCount() == 2) {
+            Vehiculo vehiculo = tablaVehiculos.getSelectionModel().getSelectedItem();
+            if (vehiculo != null) {
+                abrirFicha(vehiculo);
+            }
+        }
+    }
+
+    private void abrirFicha(Vehiculo vehiculo) throws IOException {
+        FichaController controlador = SceneNavigator.navigateTo(
+                "ficha-view.fxml", "Ficha del vehículo");
+        controlador.mostrarVehiculo(vehiculo);
     }
 
     /** Pide confirmación antes de quitar el vehículo seleccionado de la lista. */
