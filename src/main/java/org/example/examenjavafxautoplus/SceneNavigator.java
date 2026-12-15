@@ -2,6 +2,7 @@ package org.example.examenjavafxautoplus;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -16,6 +17,11 @@ public class SceneNavigator {
     /** Configura la ventana que compartirán todas las vistas. */
     public static void setStage(Stage stage) {
         SceneNavigator.stage = stage;
+        URL logo = SceneNavigator.class.getResource("/Logo.png");
+        if (logo == null) {
+            throw new IllegalStateException("No se encontró el icono: Logo.png");
+        }
+        stage.getIcons().setAll(new Image(logo.toExternalForm(), 64, 64, true, true));
     }
 
     /** Carga una vista y devuelve su controlador para poder pasarle datos. */
