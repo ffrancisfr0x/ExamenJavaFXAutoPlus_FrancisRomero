@@ -28,6 +28,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Locale;
 
+/** Muestra los datos, el historial y los totales del vehículo seleccionado. */
 public class FichaController {
     @FXML
     private Label lblMatricula;
@@ -86,6 +87,7 @@ public class FichaController {
     private BigDecimal calcularCosteTotal() {
         BigDecimal total = BigDecimal.ZERO;
         for (Reparacion reparacion : vehiculoActual.getReparaciones()) {
+            // Se usa BigDecimal para sumar importes Double sin acumular su error binario.
             total = total.add(BigDecimal.valueOf(reparacion.getImporte()));
         }
         return total;
@@ -125,6 +127,7 @@ public class FichaController {
         Button botonGuardar = (Button) dialogo.getDialogPane().lookupButton(guardar);
         botonGuardar.addEventFilter(ActionEvent.ACTION, evento -> {
             if (!validarReparacion(dpFecha, txtMotivo, txtImporte, lblError)) {
+                // Se mantiene abierto el diálogo para que el usuario corrija los campos.
                 evento.consume();
             }
         });
@@ -141,6 +144,7 @@ public class FichaController {
         formulario.setHgap(12);
         formulario.setVgap(12);
         formulario.setPadding(new Insets(16));
+        // El ancho definido permite que los avisos largos ocupen varias líneas.
         formulario.setPrefWidth(560);
         ColumnConstraints columnaEtiquetas = new ColumnConstraints(100);
         ColumnConstraints columnaCampos = new ColumnConstraints(420);
@@ -167,6 +171,7 @@ public class FichaController {
         dpFecha.getStyleClass().remove("campo-error");
         StringBuilder errores = new StringBuilder();
 
+        // Se validan los tres datos antes de decidir si se puede guardar.
         if (dpFecha.getValue() == null || dpFecha.getValue().isAfter(LocalDate.now())) {
             marcarError(dpFecha);
             errores.append("Indica una fecha válida que no sea futura. ");
