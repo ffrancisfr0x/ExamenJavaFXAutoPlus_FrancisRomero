@@ -7,6 +7,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Locale;
 
+/** Representa un vehículo y su historial observable de reparaciones. */
 public class Vehiculo {
     /** Tipos de vehículo admitidos por la aplicación. */
     public static final List<String> TIPOS = List.of("Turismo", "Furgoneta", "Moto");
@@ -21,6 +22,7 @@ public class Vehiculo {
     /** Crea un vehículo con sus datos y reparaciones. */
     public Vehiculo(String matricula, String tipo, LocalDate fechaMatriculacion,
                     String propietario, String telefono, List<Reparacion> reparaciones) {
+        // Las reglas se comprueban también aquí para proteger el modelo aunque no se use el formulario.
         if (matricula == null || !matricula.trim().toUpperCase(Locale.ROOT).matches("\\d{4}[A-Z]{3}")) {
             throw new IllegalArgumentException("La matrícula debe tener 4 números seguidos de 3 letras (ejemplo: 2468GHI).");
         }
@@ -53,6 +55,7 @@ public class Vehiculo {
         this.fechaMatriculacion = fechaMatriculacion;
         this.propietario = propietario.trim();
         this.telefono = telefono == null ? "" : telefono.trim();
+        // La lista observable permite actualizar la tabla de la ficha al añadir reparaciones.
         this.reparaciones = FXCollections.observableArrayList(reparaciones);
     }
 
