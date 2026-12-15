@@ -114,6 +114,8 @@ public class FichaController {
         TextField txtMotivo = new TextField();
         TextField txtImporte = new TextField();
         Label lblError = new Label();
+        lblError.setWrapText(true);
+        lblError.setMaxWidth(Double.MAX_VALUE);
         lblError.getStyleClass().add("mensaje-error");
         dialogo.getDialogPane().setContent(
                 crearFormularioReparacion(dpFecha, txtMotivo, txtImporte, lblError));
