@@ -61,6 +61,7 @@ public class AltaController {
         SceneNavigator.navigateTo("main-view.fxml", "Gestión de vehículos");
     }
 
+    /** Reúne los errores de todos los campos antes de permitir el alta. */
     private boolean validarFormulario() {
         limpiarErrores();
         StringBuilder errores = new StringBuilder();
@@ -75,6 +76,7 @@ public class AltaController {
         return errores.isEmpty();
     }
 
+    /** Comprueba formato, obligatoriedad y duplicados de la matrícula. */
     private void validarMatricula(StringBuilder errores) {
         String matricula = txtMatricula.getText().trim().toUpperCase(Locale.ROOT);
         if (matricula.isBlank()) {
@@ -87,6 +89,7 @@ public class AltaController {
         }
     }
 
+    /** Comprueba que se haya elegido uno de los tipos admitidos. */
     private void validarTipo(StringBuilder errores) {
         if (cbTipo.getValue() == null) {
             agregarError(errores, cbTipo, "Selecciona un tipo. ");
@@ -95,6 +98,7 @@ public class AltaController {
         }
     }
 
+    /** Permite nombres con letras y signos habituales, pero limita su longitud. */
     private void validarPropietario(StringBuilder errores) {
         String propietario = txtPropietario.getText().trim();
         if (propietario.isBlank()) {
@@ -107,6 +111,7 @@ public class AltaController {
         }
     }
 
+    /** La fecha es opcional, aunque no puede estar en el futuro. */
     private void validarFecha(StringBuilder errores) {
         LocalDate fecha = dpFechaMatriculacion.getValue();
         if (fecha != null && fecha.isAfter(LocalDate.now())) {
@@ -115,6 +120,7 @@ public class AltaController {
         }
     }
 
+    /** El teléfono es opcional y, si se indica, debe tener nueve dígitos. */
     private void validarTelefono(StringBuilder errores) {
         String telefono = txtTelefono.getText().trim();
         if (!telefono.isBlank() && !telefono.matches("[0-9]{9}")) {
@@ -122,11 +128,13 @@ public class AltaController {
         }
     }
 
+    /** Marca el campo y añade su mensaje al resumen de errores. */
     private void agregarError(StringBuilder errores, Control campo, String mensaje) {
         marcarError(campo);
         errores.append(mensaje);
     }
 
+    /** Quita los avisos previos para validar de nuevo desde cero. */
     private void limpiarErrores() {
         lblError.setText("");
         txtMatricula.getStyleClass().remove("campo-error");
@@ -136,12 +144,14 @@ public class AltaController {
         txtTelefono.getStyleClass().remove("campo-error");
     }
 
+    /** Evita añadir dos veces la clase CSS de error al mismo control. */
     private void marcarError(Control campo) {
         if (!campo.getStyleClass().contains("campo-error")) {
             campo.getStyleClass().add("campo-error");
         }
     }
 
+    /** Confirma el alta antes de volver al listado. */
     private void mostrarConfirmacion() {
         Alert aviso = new Alert(Alert.AlertType.INFORMATION);
         aviso.setTitle("Vehículo añadido");
