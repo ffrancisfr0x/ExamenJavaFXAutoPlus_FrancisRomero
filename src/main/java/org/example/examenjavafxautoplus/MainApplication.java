@@ -10,6 +10,6 @@ public class MainApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         SceneNavigator.setStage(stage);
-        SceneNavigator.navigateTo("main-view.fxml", "Gestión de vehículos");
+        SceneNavigator.navigateTo("main-view.fxml", "AutoPlus");
     }
 }
