@@ -5,7 +5,6 @@ import javafx.collections.ObservableList;
 import org.example.examenjavafxautoplus.model.Reparacion;
 import org.example.examenjavafxautoplus.model.Vehiculo;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -61,9 +60,9 @@ public final class Data {
                 "600555666",
                 List.of(
                         new Reparacion(LocalDate.of(2025, 2, 14), "Cambio de frenos",
-                                new BigDecimal("180.50")),
+                                180.50),
                         new Reparacion(LocalDate.of(2025, 3, 2), "Revisión pre-ITV",
-                                new BigDecimal("65.00")))));
+                                65.00))));
         lista.add(new Vehiculo(
                 "5678DEF",
                 "Furgoneta",
@@ -79,7 +78,7 @@ public final class Data {
                 "Carlos Ruiz",
                 "622333444",
                 List.of(new Reparacion(LocalDate.of(2025, 1, 18), "Cambio de aceite",
-                        new BigDecimal("45.00")))));
+                        45.00))));
         lista.add(new Vehiculo(
                 "4321JKL",
                 "Turismo",
@@ -87,7 +86,7 @@ public final class Data {
                 "Marta Sánchez",
                 "633444555",
                 List.of(new Reparacion(LocalDate.of(2024, 11, 6), "Cambio de batería",
-                        new BigDecimal("92.75")))));
+                        92.75))));
         lista.add(new Vehiculo(
                 "7890MNP",
                 "Furgoneta",
@@ -102,7 +101,7 @@ public final class Data {
                 "Elena García",
                 "655666777",
                 List.of(new Reparacion(LocalDate.of(2025, 6, 21), "Sustitución de neumático",
-                        new BigDecimal("118.00")))));
+                        118.00))));
         lista.add(new Vehiculo(
                 "8642VWX",
                 "Turismo",
@@ -117,7 +116,7 @@ public final class Data {
                 "Nuria López",
                 "",
                 List.of(new Reparacion(LocalDate.of(2026, 2, 12), "Revisión general",
-                        new BigDecimal("145.00")))));
+                        145.00))));
         return lista;
     }
 }
