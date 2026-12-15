@@ -8,8 +8,10 @@ import org.example.examenjavafxautoplus.model.Vehiculo;
 import java.time.LocalDate;
 import java.util.List;
 
+/** Mantiene los vehículos compartidos mientras la aplicación está abierta. */
 public final class Data {
     private static final ObservableList<Vehiculo> vehiculos = crearVehiculos();
+    // La vista observa los cambios, pero solo esta clase modifica el listado.
     private static final ObservableList<Vehiculo> vehiculosVista =
             FXCollections.unmodifiableObservableList(vehiculos);
 
@@ -50,6 +52,7 @@ public final class Data {
         vehiculos.remove(vehiculo);
     }
 
+    /** Crea los datos iniciales que sustituyen a una base de datos en este ejercicio. */
     private static ObservableList<Vehiculo> crearVehiculos() {
         ObservableList<Vehiculo> lista = FXCollections.observableArrayList();
         lista.add(new Vehiculo(
