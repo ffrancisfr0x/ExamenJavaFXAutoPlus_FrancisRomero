@@ -76,10 +76,9 @@ public class AltaController {
         String matricula = txtMatricula.getText().trim().toUpperCase(Locale.ROOT);
         if (matricula.isBlank()) {
             agregarError(errores, txtMatricula, "La matrícula es obligatoria. ");
-        } else if (matricula.length() > 10
-                || !matricula.matches("(?=.*[A-Z])(?=.*\\d)[A-Z\\d-]+")) {
+        } else if (!matricula.matches("[0-9]{4}[A-Z]{3}")) {
             agregarError(errores, txtMatricula,
-                    "La matrícula debe incluir letras y números y tener hasta 10 caracteres. ");
+                    "La matrícula debe tener 4 números seguidos de 3 letras (ejemplo: 2468GHI). ");
         } else if (Data.existeMatricula(matricula)) {
             agregarError(errores, txtMatricula, "Ya existe un vehículo con esa matrícula. ");
         }
@@ -115,8 +114,8 @@ public class AltaController {
 
     private void validarTelefono(StringBuilder errores) {
         String telefono = txtTelefono.getText().trim();
-        if (!telefono.isBlank() && (!telefono.matches("\\d+") || telefono.length() > 15)) {
-            agregarError(errores, txtTelefono, "El teléfono solo admite hasta 15 números. ");
+        if (!telefono.isBlank() && !telefono.matches("[0-9]{9}")) {
+            agregarError(errores, txtTelefono, "El teléfono debe tener exactamente 9 dígitos. ");
         }
     }
 
