@@ -1,16 +1,28 @@
 package org.example.examenjavafxautoplus.controller;
 
 import javafx.beans.property.SimpleStringProperty;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.GridPane;
 import org.example.examenjavafxautoplus.SceneNavigator;
 import org.example.examenjavafxautoplus.model.Reparacion;
 import org.example.examenjavafxautoplus.model.Vehiculo;
 
 import java.io.IOException;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 
 public class FichaController {
     @FXML
@@ -31,12 +43,14 @@ public class FichaController {
     private TableColumn<Reparacion, String> colMotivo;
     @FXML
     private TableColumn<Reparacion, String> colImporte;
+    private Vehiculo vehiculoActual;
 
     /** Muestra los datos del vehículo seleccionado y su historial. */
     public void mostrarVehiculo(Vehiculo vehiculo) {
         if (vehiculo == null) {
             throw new IllegalArgumentException("El vehículo de la ficha no puede ser nulo.");
         }
+        vehiculoActual = vehiculo;
         lblMatricula.setText(vehiculo.getMatricula());
         lblTipo.setText(vehiculo.getTipo());
         lblFechaMatriculacion.setText(vehiculo.getFechaMatriculacion() == null
@@ -51,8 +65,107 @@ public class FichaController {
         colImporte.setCellValueFactory(dato ->
                 new SimpleStringProperty(dato.getValue().getImporte().toPlainString()
                         .replace(".", ",") + " €"));
-        tablaReparaciones.setItems(javafx.collections.FXCollections.observableArrayList(
-                vehiculo.getReparaciones()));
+        tablaReparaciones.setItems(vehiculo.getReparaciones());
+    }
+
+    /** Abre el formulario para registrar una reparación del vehículo actual. */
+    @FXML
+    private void onAnadirReparacionClick() {
+        if (vehiculoActual == null) {
+            return;
+        }
+
+        Dialog<Reparacion> dialogo = crearDialogoReparacion();
+        Reparacion reparacion = dialogo.showAndWait().orElse(null);
+        if (reparacion != null) {
+            vehiculoActual.agregarReparacion(reparacion);
+        }
+    }
+
+    private Dialog<Reparacion> crearDialogoReparacion() {
+        Dialog<Reparacion> dialogo = new Dialog<>();
+        dialogo.setTitle("Registrar reparación");
+        dialogo.initOwner(tablaReparaciones.getScene().getWindow());
+        ButtonType guardar = new ButtonType("Guardar", ButtonBar.ButtonData.OK_DONE);
+        dialogo.getDialogPane().getButtonTypes().addAll(guardar, ButtonType.CANCEL);
+
+        DatePicker dpFecha = new DatePicker();
+        TextField txtMotivo = new TextField();
+        TextField txtImporte = new TextField();
+        Label lblError = new Label();
+        lblError.getStyleClass().add("mensaje-error");
+        dialogo.getDialogPane().setContent(
+                crearFormularioReparacion(dpFecha, txtMotivo, txtImporte, lblError));
+        Button botonGuardar = (Button) dialogo.getDialogPane().lookupButton(guardar);
+        botonGuardar.addEventFilter(ActionEvent.ACTION, evento -> {
+            if (!validarReparacion(dpFecha, txtMotivo, txtImporte, lblError)) {
+                evento.consume();
+            }
+        });
+        dialogo.setResultConverter(boton -> boton == guardar
+                ? new Reparacion(dpFecha.getValue(), txtMotivo.getText(),
+                new BigDecimal(txtImporte.getText().trim().replace(",", ".")))
+                : null);
+        return dialogo;
+    }
+
+    private GridPane crearFormularioReparacion(DatePicker dpFecha, TextField txtMotivo,
+                                                TextField txtImporte, Label lblError) {
+        GridPane formulario = new GridPane();
+        formulario.setHgap(12);
+        formulario.setVgap(12);
+        formulario.setPadding(new Insets(16));
+        txtMotivo.setPromptText("Motivo de la reparación");
+        txtImporte.setPromptText("Importe en euros");
+        formulario.add(new Label("Fecha *"), 0, 0);
+        formulario.add(dpFecha, 1, 0);
+        formulario.add(new Label("Motivo *"), 0, 1);
+        formulario.add(txtMotivo, 1, 1);
+        formulario.add(new Label("Importe *"), 0, 2);
+        formulario.add(txtImporte, 1, 2);
+        formulario.add(lblError, 0, 3, 2, 1);
+        return formulario;
+    }
+
+    private boolean validarReparacion(DatePicker dpFecha, TextField txtMotivo,
+                                       TextField txtImporte, Label lblError) {
+        lblError.setText("");
+        txtMotivo.getStyleClass().remove("campo-error");
+        txtImporte.getStyleClass().remove("campo-error");
+        dpFecha.getStyleClass().remove("campo-error");
+        StringBuilder errores = new StringBuilder();
+
+        if (dpFecha.getValue() == null || dpFecha.getValue().isAfter(LocalDate.now())) {
+            marcarError(dpFecha);
+            errores.append("Indica una fecha válida que no sea futura. ");
+        }
+        if (txtMotivo.getText().isBlank() || txtMotivo.getText().trim().length() > 100) {
+            marcarError(txtMotivo);
+            errores.append("El motivo es obligatorio y admite hasta 100 caracteres. ");
+        }
+        if (!esImporteValido(txtImporte.getText())) {
+            marcarError(txtImporte);
+            errores.append("El importe debe ser un número mayor que cero. ");
+        }
+        lblError.setText(errores.toString().trim());
+        return errores.isEmpty();
+    }
+
+    private boolean esImporteValido(String texto) {
+        if (texto == null || texto.isBlank()) {
+            return false;
+        }
+        try {
+            return new BigDecimal(texto.trim().replace(",", ".")).signum() > 0;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+
+    private void marcarError(javafx.scene.control.Control campo) {
+        if (!campo.getStyleClass().contains("campo-error")) {
+            campo.getStyleClass().add("campo-error");
+        }
     }
 
     /** Vuelve a la pantalla principal. */

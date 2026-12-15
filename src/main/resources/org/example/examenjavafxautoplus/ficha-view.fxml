@@ -46,7 +46,9 @@
                 <Label text="Este vehículo todavía no tiene reparaciones" styleClass="texto"/>
             </placeholder>
         </TableView>
-        <HBox alignment="CENTER_RIGHT">
+        <HBox alignment="CENTER_RIGHT" spacing="16.0">
+            <Button text="Añadir reparación" onAction="#onAnadirReparacionClick"
+                    styleClass="boton-destacado"/>
             <Button text="Volver al inicio" onAction="#onVolverClick" styleClass="boton-principal"/>
         </HBox>
     </VBox>

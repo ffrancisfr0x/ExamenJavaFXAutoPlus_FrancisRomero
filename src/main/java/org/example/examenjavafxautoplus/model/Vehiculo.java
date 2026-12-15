@@ -1,5 +1,8 @@
 package org.example.examenjavafxautoplus.model;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Locale;
@@ -13,7 +16,7 @@ public class Vehiculo {
     private final LocalDate fechaMatriculacion;
     private final String propietario;
     private final String telefono;
-    private final List<Reparacion> reparaciones;
+    private final ObservableList<Reparacion> reparaciones;
 
     /** Crea un vehículo con sus datos y reparaciones. */
     public Vehiculo(String matricula, String tipo, LocalDate fechaMatriculacion,
@@ -50,7 +53,7 @@ public class Vehiculo {
         this.fechaMatriculacion = fechaMatriculacion;
         this.propietario = propietario.trim();
         this.telefono = telefono == null ? "" : telefono.trim();
-        this.reparaciones = List.copyOf(reparaciones);
+        this.reparaciones = FXCollections.observableArrayList(reparaciones);
     }
 
     /** Devuelve la matrícula del vehículo. */
@@ -79,7 +82,15 @@ public class Vehiculo {
     }
 
     /** Devuelve las reparaciones del vehículo. */
-    public List<Reparacion> getReparaciones() {
+    public ObservableList<Reparacion> getReparaciones() {
         return reparaciones;
+    }
+
+    /** Añade una reparación al historial del vehículo. */
+    public void agregarReparacion(Reparacion reparacion) {
+        if (reparacion == null) {
+            throw new IllegalArgumentException("La reparación no puede ser nula.");
+        }
+        reparaciones.add(reparacion);
     }
 }
