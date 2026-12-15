@@ -46,6 +46,12 @@
                 <Label text="Este vehículo todavía no tiene reparaciones" styleClass="texto"/>
             </placeholder>
         </TableView>
+        <HBox spacing="16.0">
+            <Label fx:id="lblNumeroReparaciones" styleClass="texto tarjeta-resumen"
+                   maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblCosteTotal" styleClass="texto tarjeta-resumen"
+                   maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+        </HBox>
         <HBox alignment="CENTER_RIGHT" spacing="16.0">
             <Button text="Añadir reparación" onAction="#onAnadirReparacionClick"
                     styleClass="boton-destacado"/>

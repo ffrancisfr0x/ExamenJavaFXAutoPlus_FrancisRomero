@@ -1,6 +1,7 @@
 package org.example.examenjavafxautoplus.controller;
 
 import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.binding.Bindings;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -43,6 +44,10 @@ public class FichaController {
     private TableColumn<Reparacion, String> colMotivo;
     @FXML
     private TableColumn<Reparacion, String> colImporte;
+    @FXML
+    private Label lblNumeroReparaciones;
+    @FXML
+    private Label lblCosteTotal;
     private Vehiculo vehiculoActual;
 
     /** Muestra los datos del vehículo seleccionado y su historial. */
@@ -66,6 +71,21 @@ public class FichaController {
                 new SimpleStringProperty(dato.getValue().getImporte().toPlainString()
                         .replace(".", ",") + " €"));
         tablaReparaciones.setItems(vehiculo.getReparaciones());
+        lblNumeroReparaciones.textProperty().bind(Bindings.createStringBinding(
+                () -> "Reparaciones: " + vehiculo.getReparaciones().size(),
+                vehiculo.getReparaciones()));
+        lblCosteTotal.textProperty().bind(Bindings.createStringBinding(
+                () -> "Coste total: " + calcularCosteTotal().toPlainString()
+                        .replace(".", ",") + " €",
+                vehiculo.getReparaciones()));
+    }
+
+    private BigDecimal calcularCosteTotal() {
+        BigDecimal total = BigDecimal.ZERO;
+        for (Reparacion reparacion : vehiculoActual.getReparaciones()) {
+            total = total.add(reparacion.getImporte());
+        }
+        return total;
     }
 
     /** Abre el formulario para registrar una reparación del vehículo actual. */
