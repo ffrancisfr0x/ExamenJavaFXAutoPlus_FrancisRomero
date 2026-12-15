@@ -25,6 +25,7 @@ import java.math.BigDecimal;
 import java.util.Locale;
 import java.util.function.Predicate;
 
+/** Controla el listado, los filtros, el resumen y las acciones principales. */
 public class MainController {
     @FXML
     private TextField txtBuscarMatricula;
@@ -79,6 +80,7 @@ public class MainController {
         cbTipo.setValue("Todos");
 
         FilteredList<Vehiculo> vehiculosFiltrados = new FilteredList<>(Data.getVehiculos());
+        // El binding vuelve a evaluar el filtro al cambiar el texto o el tipo.
         vehiculosFiltrados.predicateProperty().bind(Bindings.createObjectBinding(() -> {
             String matricula = txtBuscarMatricula.getText().trim().toUpperCase(Locale.ROOT);
             String tipo = cbTipo.getValue();
@@ -93,6 +95,7 @@ public class MainController {
     }
 
     private void configurarResumen() {
+        // Los bindings mantienen los contadores actualizados al cambiar la lista observable.
         lblCantidadVehiculos.textProperty().bind(Bindings.createStringBinding(
                 () -> "Vehículos: " + Data.getVehiculos().size(), Data.getVehiculos()));
         lblCantidadTurismos.textProperty().bind(Bindings.createStringBinding(
@@ -121,6 +124,7 @@ public class MainController {
         BigDecimal total = BigDecimal.ZERO;
         for (Vehiculo vehiculo : Data.getVehiculos()) {
             for (Reparacion reparacion : vehiculo.getReparaciones()) {
+                // BigDecimal.valueOf evita acumular directamente errores binarios de Double.
                 total = total.add(BigDecimal.valueOf(reparacion.getImporte()));
             }
         }
@@ -156,6 +160,7 @@ public class MainController {
     private void abrirFicha(Vehiculo vehiculo) throws IOException {
         FichaController controlador = SceneNavigator.navigateTo(
                 "ficha-view.fxml", "Ficha del vehículo");
+        // La vista necesita el vehículo seleccionado para mostrar su información.
         controlador.mostrarVehiculo(vehiculo);
     }
 
