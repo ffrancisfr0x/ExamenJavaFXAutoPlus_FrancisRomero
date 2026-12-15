@@ -1,5 +1,9 @@
 package org.example.examenjavafxautoplus;
 
+import javafx.beans.binding.Bindings;
+import javafx.collections.FXCollections;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -11,6 +15,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.io.IOException;
+import java.util.Locale;
+import java.util.function.Predicate;
 
 public class MainController {
     @FXML
@@ -35,7 +41,7 @@ public class MainController {
     @FXML
     private void initialize() {
         configurarColumnas();
-        tablaVehiculos.setItems(Data.getVehiculos());
+        configurarFiltros();
         btnBorrar.disableProperty().bind(
                 tablaVehiculos.getSelectionModel().selectedItemProperty().isNull());
         btnFicha.disableProperty().bind(
@@ -46,6 +52,25 @@ public class MainController {
         colMatricula.setCellValueFactory(new PropertyValueFactory<>("matricula"));
         colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
         colPropietario.setCellValueFactory(new PropertyValueFactory<>("propietario"));
+    }
+
+    private void configurarFiltros() {
+        cbTipo.setItems(FXCollections.observableArrayList(
+                "Todos", "Turismo", "Furgoneta", "Moto"));
+        cbTipo.setValue("Todos");
+
+        FilteredList<Vehiculo> vehiculosFiltrados = new FilteredList<>(Data.getVehiculos());
+        vehiculosFiltrados.predicateProperty().bind(Bindings.createObjectBinding(() -> {
+            String matricula = txtBuscarMatricula.getText().trim().toUpperCase(Locale.ROOT);
+            String tipo = cbTipo.getValue();
+            return (Predicate<Vehiculo>) vehiculo ->
+                    vehiculo.getMatricula().toUpperCase(Locale.ROOT).contains(matricula)
+                            && (tipo == null || tipo.equals("Todos") || vehiculo.getTipo().equals(tipo));
+        }, txtBuscarMatricula.textProperty(), cbTipo.valueProperty()));
+
+        SortedList<Vehiculo> vehiculosOrdenados = new SortedList<>(vehiculosFiltrados);
+        vehiculosOrdenados.comparatorProperty().bind(tablaVehiculos.comparatorProperty());
+        tablaVehiculos.setItems(vehiculosOrdenados);
     }
 
     /** Abre la pantalla para dar de alta un vehículo. */
